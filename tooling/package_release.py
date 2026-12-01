@@ -81,10 +81,16 @@ def package(output):
     assets.update({p.name:p.read_bytes() for p in (ROOT/'fonts').iterdir() if p.suffix in {'.ttf','.woff2'}})
     assets['APPLICATION_MATRIX.md']=(ROOT/'docs/APPLICATION_MATRIX.md').read_bytes()
     assets['BETA_FEEDBACK.md']=(ROOT/'docs/BETA_FEEDBACK.md').read_bytes()
+    guide_review=read(ROOT/'build/character-guide/browser-checks.json')
+    chart_review=read(ROOT/'build/chart-pilot/browser-checks.json')
+    qualification_counts='; '.join(f'{read(ROOT/report)["checks"]:,} {label}' for report,label in [
+        ('build/checks.json','source/font checks'),('build/project-checks.json','project checks'),
+        ('build/chart-pilot/fixture-checks.json','chart-fixture checks'),
+        ('build/character-guide/catalog-checks.json','guide checks'),('build/release/release-checks.json','release-contract checks')])
     summary=[f'# Moira Astro {version} validation',f'Source commit: `{commit}`.',
         'The fonts preserve the frozen outlines, metrics, mappings, layout and meaning/access policies.',
-        'Passed qualification: 6,413 source/font checks; 2,771 project checks; 432 chart-fixture checks; 11,771 guide checks; 17 release-contract checks; 11 packaging guard checks.',
-        'Browser review: 48 guide states, 745 detail forms, 974 copy routes, 24 chart states and 1,072 exact TTF/WOFF2 glyph-pixel comparisons. Chromium 150 and installed Edge 158 each measured all 745 forms at 14/18/24/32 px.',
+        'Passed qualification: '+qualification_counts+'. Packaging integrity guards also run in release CI.',
+        f'Browser review: {guide_review["browser_states"]} guide states, {guide_review["all_form_browser_previews"]} detail forms, {guide_review["exact_copy_routes"]} copy routes, {chart_review["browser_states"]} chart states and {guide_review["exact_container_pixel_cases"]+chart_review["exact_container_pixel_cases"]:,} exact TTF/WOFF2 glyph-pixel comparisons. Four-size and installed-Edge receipts record the actual runtime and sample counts.',
         'Windows GDI: exact face/name table, 746 glyph metrics and 184 BMP mappings; temporary resource removed. PDF: 872 checks, six visually inspected Letter-landscape pages and three exact focused/scrolled page comparisons.',
         f'Publication is gated on successful exact-commit [Font checks CI](https://github.com/{release["repository"]}/actions?query=workflow%3A%22Font+checks%22).',
         'Fresh Word qualification is environment-blocked by local licensing. macOS/Safari, Linux desktop, Adobe applications and physical printers remain untested. See APPLICATION_MATRIX.md.',

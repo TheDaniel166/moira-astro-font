@@ -36,10 +36,15 @@ def run():
               'demo/chart-pilot/index.html','demo/chart-pilot/assets/app.js','demo/chart-pilot/assets/fixtures.json',
               'demo/chart-pilot/assets/fixtures.js','tests/check_chart_pilot.py',
               'guide/index.html','guide/assets/app.js','guide/assets/catalog.json','guide/assets/catalog.js',
-              'tooling/build_character_guide.py','tests/check_character_guide.py']
+              'tooling/build_character_guide.py','tests/check_character_guide.py',
+              'release.json','release_metadata.py','release-acceptance.json','source/v1-contract.json',
+              'tests/check_release.py','tests/check_release_package.py','tooling/package_release.py',
+              'tooling/github_release.py','docs/RELEASE_CONTRACT.md','docs/RELEASING.md',
+              'docs/APPLICATION_MATRIX.md','docs/BETA_FEEDBACK.md','RELEASE_NOTES.md']
     for name in required:check('Required project file '+name,(ROOT/name).is_file())
     registry=json.loads((ROOT/'entry-map.json').read_text('utf-8'))
-    check('Current OFL registry',registry['version']=='0.14.0-alpha.1' and registry['license']=='OFL-1.1')
+    release=json.loads((ROOT/'release.json').read_text('utf-8'))
+    check('Current OFL registry',registry['version']==release['version'] and registry['license']=='OFL-1.1')
     inventory=json.loads((ROOT/'inventory/inventory.json').read_text('utf-8'))
     check('327 reconciled records',inventory['summary']['inventory_records']==327)
     class Links(HTMLParser):

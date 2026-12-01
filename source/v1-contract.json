@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "major_version": 1,
+  "frozen_from": "423fb9ed2fcbdcf4ff3c4ee0070ed7d7944fcd0a",
+  "counts": {
+    "glyphs": 746,
+    "usable_forms": 745,
+    "unicode_mappings": 225,
+    "canonical_tokens": 599,
+    "compatibility_aliases": 132,
+    "text_sequences": 17
+  },
+  "baseline_contract_sha256": "cf2404cc26ea9441491b12018e2307b5eafbde78ffc3e0b8c2d698c4b3398ebb",
+  "registry_projection_sha256": "c5ead538e11c2c328453aeb8c00dcb174e11a16aab8ee9bb4f063f06d95b6350",
+  "aliases_projection_sha256": "5288f4e05c04c93d429a2dec7674333c34f4373c02dd40c745077e7ca52d9777",
+  "defaults": {
+    "sun": "uni2609",
+    "moon": "uni263E",
+    "spirit": "uni24C8",
+    "zero": "uni0030"
+  },
+  "policy": "Existing routes, meanings, model qualifiers, outlines and metrics are frozen for this candidate. Additional future releases require explicit reviewed contract changes."
+}

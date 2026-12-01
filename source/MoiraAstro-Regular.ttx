@@ -755,7 +755,7 @@
   <head>
     <!-- Most of this table will be recalculated by the compiler -->
     <tableVersion value="1.0"/>
-    <fontRevision value="0.950"/>
+    <fontRevision value="0.99"/>
     <checkSumAdjustment value="0xa35db71c"/>
     <magicNumber value="0x5f0f3cf5"/>
     <flags value="00000000 00000011"/>
@@ -76114,13 +76114,13 @@ with Reserved Font Name Moira.
       Regular
     </namerecord>
     <namerecord nameID="3" platformID="1" platEncID="0" langID="0x0" unicode="True">
-      MoiraAstro-0.950-20261109-Regular
+      MoiraAstro-0.990-20261201-Regular
     </namerecord>
     <namerecord nameID="4" platformID="1" platEncID="0" langID="0x0" unicode="True">
       Moira Astro Regular
     </namerecord>
     <namerecord nameID="5" platformID="1" platEncID="0" langID="0x0" unicode="True">
-      Version 0.950; Moira Astro 0.14.0-alpha.1
+      Version 0.990; Moira Astro 1.0.0-beta.1
     </namerecord>
     <namerecord nameID="6" platformID="1" platEncID="0" langID="0x0" unicode="True">
       MoiraAstro-Regular
@@ -76248,13 +76248,13 @@ with Reserved Font Name Moira.
       Regular
     </namerecord>
     <namerecord nameID="3" platformID="3" platEncID="1" langID="0x409">
-      MoiraAstro-0.950-20261109-Regular
+      MoiraAstro-0.990-20261201-Regular
     </namerecord>
     <namerecord nameID="4" platformID="3" platEncID="1" langID="0x409">
       Moira Astro Regular
     </namerecord>
     <namerecord nameID="5" platformID="3" platEncID="1" langID="0x409">
-      Version 0.950; Moira Astro 0.14.0-alpha.1
+      Version 0.990; Moira Astro 1.0.0-beta.1
     </namerecord>
     <namerecord nameID="6" platformID="3" platEncID="1" langID="0x409">
       MoiraAstro-Regular

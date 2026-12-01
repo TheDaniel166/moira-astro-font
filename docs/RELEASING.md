@@ -1,0 +1,19 @@
+# Release procedure
+
+Release metadata lives in `release.json`. `source/v1-contract.json` freezes the first-release repertoire and semantics; do not reset a baseline to make a release check pass. Keep archived design records unchanged.
+
+1. Update version/unique-ID/revision metadata in the TTX, active registries and visible specimens together. Rebuild fonts and generated guide/fixture data. Record exact candidate hashes in `release-acceptance.json`.
+2. Run the commands in [CHECKS.md](../CHECKS.md), including release/package checks. Run the browser/interaction/PDF review commands in the guide and chart documentation. On Windows also run native intake. Refresh `docs/APPLICATION_MATRIX.md` from actual results.
+3. Run `python -B tooling/build_beta_specimen.py` and `tooling/Test-BetaSizes.ps1` for all 745 forms at 14/18/24/32 px. Record visual review in `build/release/visual-review.json` with `status: PASS`, exact `inputs` path/hash pairs, the reviewed sizes/images and remaining limits. This is an automated-agent visual review, never human beta feedback. `tooling/Test-BetaEdge.ps1` is a separate installed-Edge lane. Application limitations belong in `build/release/word-checks.json` and `edge-checks.json`; do not label an environment-blocked lane passed or claim it as supported.
+4. Commit only the intended font-project files, push the exact commit and wait for **Font checks** on Windows and Linux to pass. Packaging requires a clean working tree. Website/engine work is separate.
+5. Run `python -B tooling/package_release.py`. It creates a new `dist/<version>/` directory with the fonts, full committed source (including guide/specimen), validation receipts and chart PDFs, licenses, notes, matrix, manifest and SHA-256 checksums. It rejects missing or stale required receipts. It never overwrites an earlier package.
+6. Review the exact directory, then run `python -B tooling/github_release.py --publish --directory dist/<version>`. This maintainer command checks asset hashes, clean source, published main and successful exact-commit CI. It creates a draft, uploads only the listed package files, then publishes. Existing tags/releases are not replaced. Credentials remain in memory through Git Credential Manager. If an upload fails, inspect the draft before retrying; do not overwrite published assets.
+7. Download the published assets and verify them against `SHA256SUMS.txt`. Record the release URL, commit, qualification results and remaining limits.
+
+The beta's final four-size/Edge receipts used isolated Playwright after agent-browser startup/navigation hangs. Reproduce the measurements by opening the generated `beta-size-review.html`, awaiting `window.betaAudit()`, and requiring 745 forms, 2,980 samples, loaded fonts and zero failures. For Edge also verify an `Edg/` user agent and the guide's TTF/WOFF2 states. Record the actual driver/runtime; do not turn a driver failure into either a font defect or a rendering pass.
+
+## Stable promotion
+
+Collect genuine workflow feedback using [BETA_FEEDBACK.md](BETA_FEEDBACK.md). In `release-acceptance.json`, cite its source, actual tested beta-font hashes, application/workflow, reviewer kind and disposition. List unresolved blockers. Do not convert an automated test or agent review into a human report.
+
+`python -B tooling/check_stable_ready.py` exits **2** until the evidence gate is satisfied. After it passes, stable metadata may change the font bytes: retain the original report hashes and set `qualified_beta_fonts` in stable `release.json` to those tested beta hashes. Rebuild and repeat qualification, packaging, CI and publication for the separate stable tag. All frozen drawing/layout/access/meaning contracts continue to apply. Any visual or semantic fix needs its own reviewed contract update and renewed beta-use evidence.

@@ -2,7 +2,9 @@
 
 An original astrology symbol font, licensed under the [SIL Open Font License 1.1](OFL.txt), with **Moira** as the Reserved Font Name.
 
-Current development baseline: **0.14.0-alpha.1** — 746 glyphs, 225 mapped characters, 731 optional tokens and 35 direct-character registry routes. The standalone project includes a complete-chart presentation pilot. Public beta publication remains a separate milestone.
+Current release: **1.0.0-beta.1** — 746 glyphs, 225 mapped characters, 731 optional tokens and 35 direct-character registry routes. The first beta freezes the existing repertoire for real application use. Download the versioned package from [GitHub Releases](https://github.com/TheDaniel166/moira-astro-font/releases/tag/v1.0.0-beta.1).
+
+Read the [tested application matrix and limitations](docs/APPLICATION_MATRIX.md), [frozen release contract](docs/RELEASE_CONTRACT.md) and [beta feedback guide](docs/BETA_FEEDBACK.md). Stable 1.0 awaits actual human beta-use feedback and closure of blocking issues. Automated checks do not substitute for that feedback.
 
 ## Try the font
 
@@ -32,6 +34,8 @@ python -B validate.py
 python -B tests/check_project.py
 python -B tests/check_chart_pilot.py
 python -B tests/check_character_guide.py
+python -B tests/check_release.py
+python -B tests/check_release_package.py
 ```
 
 `validate.py` builds twice from source in temporary directories and compares both builds with the shipped TTF/WOFF2. It checks licensing, outlines, glyph order, hinting, metrics, mappings, OpenType tables, all token routes and default behavior. Run this before rebuilding committed binaries so a stale font cannot be silently hidden by a build.
@@ -44,7 +48,7 @@ python -B build.py
 
 For a separate output directory, use `python -B build.py --output build/fonts`. On Windows, `python -B native_smoke.py` additionally tests process-private font intake and removes the font resource afterward. Reports go into ignored `build/`.
 
-GitHub Actions runs font/source, chart-fixture, character-guide and JavaScript syntax checks on Windows and Linux for pushes and pull requests. Windows also runs the native intake check. Local browser/PDF review commands are documented in the pilot and guide documentation. The workflow does not publish releases or deploy a website.
+GitHub Actions runs font/source, chart-fixture, character-guide, release-contract, packaging and JavaScript syntax checks on Windows and Linux for pushes and pull requests. Windows also runs the native intake check. Local browser/PDF review commands are documented in the pilot and guide documentation. The workflow does not publish releases or deploy a website.
 
 ## Source of truth
 

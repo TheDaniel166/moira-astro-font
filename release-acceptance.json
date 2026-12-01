@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "candidate_version": "1.0.0-beta.1",
+  "candidate_fonts": {
+    "MoiraAstro-Regular.ttf": "4ccd319952e982d91b6ce6f91b9a634042a276b3f68bc4d5925bf361b03e258c",
+    "MoiraAstro-Regular.woff2": "debfd46160e35641cc3e45efc0d3e52441c4123aa157040cb3298cbc47b17a9d"
+  },
+  "blocking_issues": [],
+  "human_beta_feedback": [],
+  "stable_status": "awaiting-human-beta-feedback",
+  "feedback_instructions": "docs/BETA_FEEDBACK.md"
+}

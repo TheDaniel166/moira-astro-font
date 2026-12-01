@@ -4,7 +4,7 @@ Copyright 2026 Moira Astro contributors. Licensed under SIL OFL 1.1; see [OFL.tx
 
 ## Standalone project foundation
 
-The 0.14.0-alpha.1 baseline has complete TTX source, preserved SVG design history, reconciled inventory, embedded OFL licensing and source/encoding regression checks. The repository adds a dedicated home and Windows/Linux CI. Public beta publication remains a separate step.
+The 1.0.0-beta.1 release has complete TTX source, preserved SVG design history, reconciled inventory, embedded OFL licensing and source/encoding regression checks. It freezes the v1 repertoire for beta use with Windows/Linux CI, versioned assets and an explicit application matrix. Stable promotion awaits genuine human beta-use feedback.
 
 ## Complete-chart pilot
 
@@ -18,10 +18,10 @@ The [guide](../guide/index.html) covers all 745 usable forms with name/alias/cat
 
 ## Next: website symbol-font adoption
 
-The owner has confirmed Moira Astro should become the primary font for astrological symbols and notation, while the website retains its prose typography. [The adoption plan](WEBSITE_ADOPTION_PLAN.md) records a read-only consumer/export audit, legacy-code collisions, ownership boundaries and a staged migration. Implement the identity-aware route adapter and one public chart with its SVG/PNG/PDF lane before expanding to the remaining public surfaces and Workspace authoring source.
+The owner has confirmed Moira Astro should become the primary font for astrological symbols and notation, while the website retains its prose typography. [The adoption plan](WEBSITE_ADOPTION_PLAN.md) records the consumer/export boundaries and staged migration. That product work has its own checkout, tests and publication state; this font release does not claim to deploy it. Further website/Workspace migration remains separate from font qualification.
 
-## Public beta preparation
+## Beta feedback and stable 1.0
 
-Prepare a versioned release with TTF/WOFF2, editable source, OFL/Unicode notices, reproducible build instructions, a searchable character guide and copyable token examples. Publish the tested-application matrix and known limitations. Tagging, release uploads, hosted specimens and a visibility change are maintainer publication actions.
+The beta package includes TTF/WOFF2, editable source, OFL/Unicode notices, reproducible build instructions, searchable character guide, chart specimens, validation receipts and checksums. See [the release contract](RELEASE_CONTRACT.md), [application matrix](APPLICATION_MATRIX.md) and [feedback guide](BETA_FEEDBACK.md). Resolve blocking reports, accept genuine human beta-use evidence, then rerun qualification and publish stable 1.0 through [the release procedure](RELEASING.md).
 
 Further glyph expansion should follow documented requests and source evidence. The covered master inventory is the starting repertoire, not a claim that every historical or contemporary convention has been exhausted.

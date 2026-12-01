@@ -7,6 +7,7 @@ sys.dont_write_bytecode = True
 from pathlib import Path
 import argparse, hashlib, json
 from fontTools.ttLib import TTFont
+from release_metadata import VERSION_STRING, UNIQUE_ID, FONT_REVISION
 
 ROOT = Path(__file__).resolve().parent
 
@@ -14,6 +15,9 @@ def build(output):
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     font = TTFont(recalcTimestamp=False)
     font.importXML(ROOT/'source/MoiraAstro-Regular.ttx')
+    assert font['name'].getDebugName(5) == VERSION_STRING
+    assert font['name'].getDebugName(3) == UNIQUE_ID
+    assert abs(font['head'].fontRevision-FONT_REVISION) < 1/65536
     assert font['name'].getDebugName(13).strip() == (ROOT/'OFL.txt').read_text('utf-8').strip()
     assert font['name'].getDebugName(14) == 'https://openfontlicense.org/'
     assert font['OS/2'].fsType == 0

@@ -9,6 +9,11 @@ Project: original astrology symbol font; regular weight.
 The master inventory has been covered through Batch 21. Coverage refers to
 the selected inventory, not every symbol or historical convention ever used.
 
+2026-12-01  1.0.0-beta.1 / internal revision 0.990
+  First public beta: frozen v1 repertoire and explicit acceptance stages.
+  Fresh release identity; unchanged outlines, metrics, mappings and layout.
+  Added release/package integrity checks, application limits and feedback gate.
+
 2026-11-09  0.14.0-alpha.1 / internal revision 0.950
   Integrated Batch 23: twenty aspect multiples, reached by explicit [astro:*]
   discretionary tokens only. No Unicode mappings were added or changed.

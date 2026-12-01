@@ -26,4 +26,6 @@ Do not add external font contours, proprietary font files, local working-tree ob
 
 ## Review and release
 
+The first beta freezes the v1 repertoire and access/meaning policies in `source/v1-contract.json`. Release metadata is centralized in `release.json`; font name/revision records, registries and generated specimens must agree. Run `python -B tests/check_release.py` and `python -B tests/check_release_package.py` for release changes. Follow [the release procedure](docs/RELEASING.md); stable promotion requires genuine beta-use evidence.
+
 Explain the visible behavior, meaning/encoding impact and checks run in change descriptions. The repository has no prescribed commit convention or PR template. Public releases and repository visibility changes are separate maintainer actions. Review [the chart pilot](docs/CHART_PILOT.md), [character guide](docs/CHARACTER_GUIDE.md) and [website adoption plan](docs/WEBSITE_ADOPTION_PLAN.md) before the next product/publication step.

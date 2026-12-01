@@ -1,0 +1,31 @@
+name: Font beta feedback
+description: Report a real Moira Astro beta workflow, whether successful or blocked.
+title: "[Font beta] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Font version
+      placeholder: 1.0.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Application version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What did you use the font for?
+      description: Describe an actual chart/document workflow and any installation or export steps.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Include exact characters/tokens, feature settings, size, expected/actual behavior and any blocking issue. Positive reports are welcome. Use sample data without personal birth/client details.
+    validations:
+      required: true
